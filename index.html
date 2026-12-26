@@ -182,4 +182,1152 @@
     .search-item-ctx {
       font-size: 12px;
       color: var(--muted);
-      margin
+      margin-top: 2px;
+    }
+    .search-empty {
+      padding: 12px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #1e293b;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      outline: none;
+    }
+    .sub-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #cbd5e1;
+      cursor: pointer;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .checkbox-label input { width: 16px; height: 16px; accent-color: var(--primary); }
+    .status-text {
+      font-size: 12px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: right;
+    }
+
+    /* 列表 / 地图切换分段控件 (v3 新增) */
+    .view-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-top: 10px;
+      padding: 3px;
+      background: #1e293b;
+      border-radius: 10px;
+    }
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .view-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* 主列表区域 */
+    main {
+      max-width: 640px;
+      margin: 12px auto 0;
+      padding: 0 12px;
+      width: 100%;
+    }
+    body.map-mode main {
+      display: none;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .btn-demo {
+      margin-top: 12px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* 油站卡片 */
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      transition: opacity 0.2s;
+    }
+    .card.stale { opacity: 0.65; }
+    .card.rupture { border-left: 4px solid var(--red); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .station-info { flex: 1; min-width: 0; }
+    .station-city {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .station-addr {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .price-box {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .price-tag {
+      display: inline-block;
+      font-size: 20px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .price-cheap { background: var(--green-bg); color: var(--green); }
+    .price-mid { background: var(--amber-bg); color: var(--amber); }
+    .price-high { background: var(--red-bg); color: var(--red); }
+    .price-none { background: #e2e8f0; color: var(--muted); font-size: 14px; }
+
+    .distance {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* 状态标签 */
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .badge-24 { background: #dbeafe; color: #1d4ed8; }
+    .badge-rupture { background: var(--red-bg); color: var(--red); }
+    .badge-stale { background: var(--amber-bg); color: var(--amber); }
+
+    /* 导航按钮 */
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .nav-btn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .nav-btn:active { background: #e2e8f0; }
+
+    /* === v3 新增：地图视图样式 === */
+    .map-wrapper {
+      display: none;
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+    }
+    body.map-mode .map-wrapper {
+      display: block;
+    }
+    #map {
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    /* 拖动地图后浮现的“在此区域搜索”按钮 */
+    .btn-search-area {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 500;
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      display: none;
+      white-space: nowrap;
+    }
+    .btn-search-area.visible { display: block; }
+    .btn-search-area:active { background: #1e293b; }
+
+    /* 蓝色当前位置圆点 */
+    .user-dot-wrap {
+      background: transparent;
+      border: none;
+    }
+    .user-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #2563eb;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.28), 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    /* 地图彩色油价气泡 */
+    .price-pin-wrap {
+      background: transparent;
+      border: none;
+    }
+    .price-pin {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      transform: translate(-50%, -50%);
+    }
+    .price-pin.pin-cheap { background: #16a34a; }
+    .price-pin.pin-mid { background: #d97706; }
+    .price-pin.pin-high { background: #dc2626; }
+    .price-pin.pin-none { background: #64748b; }
+    .price-pin.pin-stale { opacity: 0.72; }
+
+    /* Leaflet 弹窗样式美化 */
+    .leaflet-popup-content-wrapper {
+      border-radius: 12px;
+      padding: 0;
+    }
+    .leaflet-popup-content {
+      margin: 12px;
+      min-width: 220px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .popup-city {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .popup-addr {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .popup-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .popup-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .popup-actions .nav-btn {
+      padding: 6px;
+      font-size: 12px;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <h1 id="appTitle">⛽ 法国实时油价</h1>
+    <div class="header-actions">
+      <select id="langSelect" class="lang-select" aria-label="Language">
+        <option value="zh">中文</option>
+        <option value="fr">FR</option>
+        <option value="en">EN</option>
+      </select>
+      <button class="btn-locate" id="btnLocate">📍 定位</button>
+    </div>
+  </div>
+
+  <!-- 地址/城市/邮编搜索框 -->
+  <div class="search-box" id="searchBox">
+    <div class="search-input-wrap">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="🔍 输入城市、邮编或地址..."
+        autocomplete="off"
+      />
+      <button type="button" id="searchClear" class="search-clear" aria-label="Clear">×</button>
+    </div>
+    <div id="searchResults" class="search-results"></div>
+  </div>
+
+  <div class="controls">
+    <select id="fuelSelect" aria-label="Fuel">
+      <option value="e10">SP95-E10</option>
+      <option value="gazole">Gazole</option>
+      <option value="sp95">SP95</option>
+      <option value="sp98">SP98</option>
+      <option value="e85">E85</option>
+      <option value="gplc">GPLc</option>
+    </select>
+
+    <select id="radiusSelect" aria-label="Radius">
+      <option value="5">5 km</option>
+      <option value="10" selected>10 km</option>
+      <option value="20">20 km</option>
+    </select>
+
+    <select id="sortSelect" aria-label="Sort">
+      <option value="price">Price</option>
+      <option value="distance">Distance</option>
+    </select>
+  </div>
+
+  <div class="sub-controls">
+    <label class="checkbox-label">
+      <input type="checkbox" id="only24Checkbox" />
+      <span id="only24Text">仅看 24/24 自助</span>
+    </label>
+    <span class="status-text" id="statusText">...</span>
+  </div>
+
+  <!-- v3 新增：列表 / 地图切换 -->
+  <div class="view-switch">
+    <button type="button" id="btnViewList" class="view-btn active">📋 列表</button>
+    <button type="button" id="btnViewMap" class="view-btn">🗺️ 地图</button>
+  </div>
+</header>
+
+<main id="listContainer">
+  <div class="empty-state" id="initialMsg">...</div>
+</main>
+
+<!-- v3 新增：地图容器 -->
+<section class="map-wrapper" id="mapWrapper">
+  <button type="button" id="btnSearchArea" class="btn-search-area">🔄 在此区域搜索</button>
+  <div id="map"></div>
+</section>
+
+<script>
+  // 多语言词典
+  const I18N = {
+    zh: {
+      htmlLang: 'zh-CN',
+      pageTitle: '法国实时油价',
+      appTitle: '⛽ 法国实时油价',
+      locateBtn: '📍 定位',
+      searchPlaceholder: '🔍 输入城市、邮编或地址（如 Lyon, 93220）',
+      searchNoResult: '未找到匹配的法国地址',
+      viewList: '📋 列表',
+      viewMap: '🗺️ 地图',
+      searchThisArea: '🔄 在此区域搜索',
+      mapAreaLabel: '地图视野',
+      fuels: {
+        e10: 'SP95-E10',
+        gazole: 'Gazole (柴油)',
+        sp95: 'SP95',
+        sp98: 'SP98',
+        e85: 'E85 (乙醇)',
+        gplc: 'GPLc'
+      },
+      radius: (km) => `${km} 公里内`,
+      sortPrice: '按价格从低到高',
+      sortDist: '按距离从近到远',
+      only24: '仅看 24/24 自助',
+      statusWaiting: '等待定位...',
+      statusLocating: '定位中...',
+      statusFetching: '拉取油价中...',
+      statusFailed: '请求失败',
+      statusLocFailed: '定位失败',
+      statusCount: (n) => `找到 ${n} 家油站`,
+      loadingLoc: '正在获取您的当前位置...',
+      loadingStations: '正在查询附近加油站...',
+      fetchError: (msg) => `获取油价失败：${msg}<br>请检查网络后重试。`,
+      emptyList: '附近没有找到符合条件的加油站，试试扩大搜索半径或取消 24/24 限制。',
+      geoUnsupported: '您的浏览器不支持定位功能，可直接在上方搜索城市。',
+      geoDenied: '无法获取当前位置，请开启定位权限，或直接在上方输入城市/邮编查询。',
+      demoBtn: '使用巴黎市中心坐标测试',
+      unknownCity: '未知城市',
+      noAddr: '无详细地址',
+      ruptureShort: '缺油',
+      noPrice: '暂无',
+      distText: (d) => `约 ${d} km`,
+      badge24: '24/24 自助',
+      badgeRupture: '⚠️ 缺油 / 停售',
+      timeUnknown: '更新时间未知',
+      timeMins: (m) => `${m} 分钟前更新`,
+      timeHours: (h) => `${h} 小时前更新`,
+      timeDays: (d) => `${d} 天前更新`,
+      navGmaps: '🗺️ Google Maps',
+      navWaze: '🚗 Waze'
+    },
+    fr: {
+      htmlLang: 'fr',
+      pageTitle: 'Prix Carburants FR',
+      appTitle: '⛽ Carburants FR',
+      locateBtn: '📍 GPS',
+      searchPlaceholder: '🔍 Ville, code postal ou adresse (ex: Lyon, 93220)',
+      searchNoResult: 'Aucune adresse trouvée en France',
+      viewList: '📋 Liste',
+      viewMap: '🗺️ Carte',
+      searchThisArea: '🔄 Rechercher ici',
+      mapAreaLabel: 'Zone carte',
+      fuels: {
+        e10: 'SP95-E10',
+        gazole: 'Gazole',
+        sp95: 'SP95',
+        sp98: 'SP98',
+        e85: 'E85',
+        gplc: 'GPLc'
+      },
+      radius: (km) => `Rayon ${km} km`,
+      sortPrice: 'Prix croissant',
+      sortDist: 'Distance croissante',
+      only24: 'Automate 24h/24 uniquement',
+      statusWaiting: 'En attente...',
+      statusLocating: 'Localisation...',
+      statusFetching: 'Chargement...',
+      statusFailed: 'Erreur réseau',
+      statusLocFailed: 'GPS indisponible',
+      statusCount: (n) => `${n} station${n > 1 ? 's' : ''}`,
+      loadingLoc: 'Recherche de votre position...',
+      loadingStations: 'Recherche des stations à proximité...',
+      fetchError: (msg) => `Échec du chargement : ${msg}<br>Vérifiez votre connexion.`,
+      emptyList: 'Aucune station trouvée. Essayez d’élargir le rayon ou de désactiver le filtre 24h/24.',
+      geoUnsupported: 'Géolocalisation non supportée. Utilisez la barre de recherche ci-dessus.',
+      geoDenied: 'Position indisponible. Autorisez le GPS ou saisissez une ville ci-dessus.',
+      demoBtn: 'Tester avec Paris centre',
+      unknownCity: 'Ville inconnue',
+      noAddr: 'Adresse non renseignée',
+      ruptureShort: 'Rupture',
+      noPrice: 'N/D',
+      distText: (d) => `à ${d} km`,
+      badge24: 'Automate 24h/24',
+      badgeRupture: '⚠️ En rupture',
+      timeUnknown: 'Date inconnue',
+      timeMins: (m) => `Màj il y a ${m} min`,
+      timeHours: (h) => `Màj il y a ${h} h`,
+      timeDays: (d) => `Màj il y a ${d} j`,
+      navGmaps: '🗺️ Google Maps',
+      navWaze: '🚗 Waze'
+    },
+    en: {
+      htmlLang: 'en',
+      pageTitle: 'France Fuel Prices',
+      appTitle: '⛽ France Fuel',
+      locateBtn: '📍 GPS',
+      searchPlaceholder: '🔍 City, postcode or address (e.g. Lyon, 93220)',
+      searchNoResult: 'No matching address found in France',
+      viewList: '📋 List',
+      viewMap: '🗺️ Map',
+      searchThisArea: '🔄 Search this area',
+      mapAreaLabel: 'Map area',
+      fuels: {
+        e10: 'SP95-E10',
+        gazole: 'Diesel (Gazole)',
+        sp95: 'SP95',
+        sp98: 'SP98',
+        e85: 'E85 (Ethanol)',
+        gplc: 'LPG (GPLc)'
+      },
+      radius: (km) => `Within ${km} km`,
+      sortPrice: 'Lowest price',
+      sortDist: 'Nearest first',
+      only24: '24/7 Self-service only',
+      statusWaiting: 'Waiting...',
+      statusLocating: 'Locating...',
+      statusFetching: 'Fetching prices...',
+      statusFailed: 'Request failed',
+      statusLocFailed: 'Location error',
+      statusCount: (n) => `${n} station${n !== 1 ? 's' : ''}`,
+      loadingLoc: 'Getting your current location...',
+      loadingStations: 'Searching nearby gas stations...',
+      fetchError: (msg) => `Failed to load prices: ${msg}<br>Please check your connection.`,
+      emptyList: 'No matching stations found. Try increasing the radius or turning off the 24/7 filter.',
+      geoUnsupported: 'Geolocation not supported. Use the search bar above.',
+      geoDenied: 'Unable to get location. Enable GPS or search for a city/postcode above.',
+      demoBtn: 'Test with Central Paris',
+      unknownCity: 'Unknown City',
+      noAddr: 'No address provided',
+      ruptureShort: 'Out',
+      noPrice: 'N/A',
+      distText: (d) => `${d} km away`,
+      badge24: '24/7 Self-service',
+      badgeRupture: '⚠️ Out of stock',
+      timeUnknown: 'Update time unknown',
+      timeMins: (m) => `Updated ${m}m ago`,
+      timeHours: (h) => `Updated ${h}h ago`,
+      timeDays: (d) => `Updated ${d}d ago`,
+      navGmaps: '🗺️ Google Maps',
+      navWaze: '🚗 Waze'
+    }
+  };
+
+  const FUEL_MAP = {
+    e10:    { price: 'e10_prix',    maj: 'e10_maj',    ruptureKey: 'E10' },
+    gazole: { price: 'gazole_prix', maj: 'gazole_maj', ruptureKey: 'Gazole' },
+    sp95:   { price: 'sp95_prix',   maj: 'sp95_maj',   ruptureKey: 'SP95' },
+    sp98:   { price: 'sp98_prix',   maj: 'sp98_maj',   ruptureKey: 'SP98' },
+    e85:    { price: 'e85_prix',    maj: 'e85_maj',    ruptureKey: 'E85' },
+    gplc:   { price: 'gplc_prix',   maj: 'gplc_maj',   ruptureKey: 'GPLc' }
+  };
+
+  let currentLang = 'zh';
+  let currentView = 'list'; // 'list' | 'map'
+  let currentCoords = null;
+  let currentLocationLabel = '';
+  let rawStations = [];
+  let lastErrorType = null;
+  let searchTimer = null;
+  let lastSearchFeatures = [];
+
+  // 地图状态 (v3)
+  let map = null;
+  let markersLayer = null;
+  let userMarker = null;
+  let needsFitBounds = true;
+
+  // DOM 元素
+  const langSelect = document.getElementById('langSelect');
+  const appTitle = document.getElementById('appTitle');
+  const btnLocate = document.getElementById('btnLocate');
+  const searchBox = document.getElementById('searchBox');
+  const searchInput = document.getElementById('searchInput');
+  const searchClear = document.getElementById('searchClear');
+  const searchResults = document.getElementById('searchResults');
+  const fuelSelect = document.getElementById('fuelSelect');
+  const radiusSelect = document.getElementById('radiusSelect');
+  const sortSelect = document.getElementById('sortSelect');
+  const only24Checkbox = document.getElementById('only24Checkbox');
+  const only24Text = document.getElementById('only24Text');
+  const statusText = document.getElementById('statusText');
+  const listContainer = document.getElementById('listContainer');
+  const btnViewList = document.getElementById('btnViewList');
+  const btnViewMap = document.getElementById('btnViewMap');
+  const btnSearchArea = document.getElementById('btnSearchArea');
+
+  const t = () => I18N[currentLang];
+
+  // 自动检测默认语言
+  function detectDefaultLang() {
+    const saved = localStorage.getItem('lang');
+    if (saved && I18N[saved]) return saved;
+    const navLang = (navigator.language || 'zh').toLowerCase();
+    if (navLang.startsWith('fr')) return 'fr';
+    if (navLang.startsWith('en')) return 'en';
+    return 'zh';
+  }
+
+  // 应用静态 UI 文本翻译
+  function applyLanguage() {
+    const dict = t();
+    document.documentElement.lang = dict.htmlLang;
+    document.title = dict.pageTitle;
+    appTitle.textContent = dict.appTitle;
+    btnLocate.textContent = dict.locateBtn;
+    searchInput.placeholder = dict.searchPlaceholder;
+    only24Text.textContent = dict.only24;
+    btnViewList.textContent = dict.viewList;
+    btnViewMap.textContent = dict.viewMap;
+    btnSearchArea.textContent = dict.searchThisArea;
+
+    Array.from(fuelSelect.options).forEach(opt => {
+      opt.textContent = dict.fuels[opt.value];
+    });
+    Array.from(radiusSelect.options).forEach(opt => {
+      opt.textContent = dict.radius(opt.value);
+    });
+    sortSelect.options[0].textContent = dict.sortPrice;
+    sortSelect.options[1].textContent = dict.sortDist;
+
+    if (currentCoords) {
+      renderAll();
+    } else if (lastErrorType) {
+      showLocationError(lastErrorType);
+    }
+  }
+
+  // 读取本地保存的偏好
+  function loadPrefs() {
+    currentLang = detectDefaultLang();
+    langSelect.value = currentLang;
+
+    if (localStorage.getItem('fuel')) fuelSelect.value = localStorage.getItem('fuel');
+    if (localStorage.getItem('radius')) radiusSelect.value = localStorage.getItem('radius');
+    if (localStorage.getItem('sort')) sortSelect.value = localStorage.getItem('sort');
+    if (localStorage.getItem('only24') === 'true') only24Checkbox.checked = true;
+    if (localStorage.getItem('view') === 'map') setViewMode('map', false);
+
+    applyLanguage();
+  }
+
+  function savePrefs() {
+    localStorage.setItem('lang', currentLang);
+    localStorage.setItem('fuel', fuelSelect.value);
+    localStorage.setItem('radius', radiusSelect.value);
+    localStorage.setItem('sort', sortSelect.value);
+    localStorage.setItem('only24', only24Checkbox.checked);
+    localStorage.setItem('view', currentView);
+  }
+
+  // === v3：切换列表 / 地图视图 ===
+  function setViewMode(mode, shouldSave = true) {
+    currentView = mode;
+    const isMap = mode === 'map';
+    document.body.classList.toggle('map-mode', isMap);
+    btnViewList.classList.toggle('active', !isMap);
+    btnViewMap.classList.toggle('active', isMap);
+    if (shouldSave) savePrefs();
+
+    if (isMap) {
+      initMapIfNeeded();
+      setTimeout(() => {
+        if (map) {
+          map.invalidateSize();
+          renderMap(needsFitBounds);
+          needsFitBounds = false;
+        }
+      }, 60);
+    }
+  }
+
+  // 初始化 Leaflet 地图（仅执行一次）
+  function initMapIfNeeded() {
+    if (map || typeof L === 'undefined') return;
+
+    const initLat = currentCoords ? currentCoords.lat : 48.8566;
+    const initLon = currentCoords ? currentCoords.lon : 2.3522;
+
+    map = L.map('map', { zoomControl: true }).setView([initLat, initLon], 12);
+
+    // Carto Voyager 开源底图（清爽风格，免费免 Key）
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      maxZoom: 19,
+      subdomains: 'abcd',
+      attribution: '&copy; OpenStreetMap &copy; CARTO'
+    }).addTo(map);
+
+    markersLayer = L.layerGroup().addTo(map);
+
+    // 手动拖动地图后，若中心偏移超过 500 米则显示“在此区域搜索”
+    map.on('dragend', () => {
+      if (!currentCoords) {
+        btnSearchArea.classList.add('visible');
+        return;
+      }
+      const center = map.getCenter();
+      const movedKm = getDistanceKm(currentCoords.lat, currentCoords.lon, center.lat, center.lng);
+      if (movedKm > 0.5) {
+        btnSearchArea.classList.add('visible');
+      }
+    });
+  }
+
+  // === 法国官方地址搜索 (API Adresse) ===
+  async function searchAddress(query) {
+    const trimmed = query.trim();
+    if (trimmed.length < 2) {
+      closeSearchResults();
+      return;
+    }
+
+    try {
+      const url = `https://api-adresse.data.gouv.fr/search/?q=${encodeURIComponent(trimmed)}&limit=5`;
+      const res = await fetch(url);
+      if (!res.ok) return;
+      const data = await res.json();
+      lastSearchFeatures = data.features || [];
+
+      if (lastSearchFeatures.length === 0) {
+        searchResults.innerHTML = `<div class="search-empty">${t().searchNoResult}</div>`;
+      } else {
+        searchResults.innerHTML = lastSearchFeatures.map((f, idx) => `
+          <div class="search-item" data-index="${idx}">
+            <div class="search-item-label">${f.properties.label}</div>
+            <div class="search-item-ctx">${f.properties.context || ''}</div>
+          </div>
+        `).join('');
+      }
+      searchResults.classList.add('open');
+    } catch (_) {}
+  }
+
+  function selectSearchFeature(feature) {
+    if (!feature) return;
+    const [lon, lat] = feature.geometry.coordinates;
+    const label = feature.properties.city || feature.properties.label;
+    currentCoords = { lat, lon };
+    currentLocationLabel = label;
+    searchInput.value = feature.properties.label;
+    searchClear.classList.add('visible');
+    closeSearchResults();
+    searchInput.blur();
+    fetchStations(lat, lon, true);
+  }
+
+  function closeSearchResults() {
+    searchResults.classList.remove('open');
+  }
+
+  // 计算两点直线距离 (km)
+  function getDistanceKm(lat1, lon1, lat2, lon2) {
+    const R = 6371;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat / 2) ** 2 +
+              Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+              Math.sin(dLon / 2) ** 2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  // 格式化更新时间
+  function formatTimeAgo(isoString) {
+    const dict = t();
+    if (!isoString) return { text: dict.timeUnknown, days: 99 };
+    const diffMs = Date.now() - new Date(isoString).getTime();
+    const mins = Math.floor(diffMs / 60000);
+    const hours = Math.floor(mins / 60);
+    const days = Math.floor(hours / 24);
+
+    if (mins < 60) return { text: dict.timeMins(Math.max(1, mins)), days: 0 };
+    if (hours < 24) return { text: dict.timeHours(hours), days: 0 };
+    return { text: dict.timeDays(days), days };
+  }
+
+  // 判断当前油品是否缺油
+  function isFuelRupture(station, ruptureKey) {
+    const temp = station.carburants_rupture_temporaire || '';
+    const def = station.carburants_rupture_definitive || '';
+    const check = (val) => Array.isArray(val)
+      ? val.includes(ruptureKey)
+      : String(val).split(';').includes(ruptureKey);
+    return check(temp) || check(def);
+  }
+
+  // 统一整理与筛选油站数据（供列表与地图共享）
+  function getProcessedStations() {
+    if (!currentCoords) return { list: [], lowThreshold: 0, highThreshold: 99 };
+    const fuelCfg = FUEL_MAP[fuelSelect.value];
+    const sortBy = sortSelect.value;
+    const only24 = only24Checkbox.checked;
+
+    let list = rawStations.map(st => {
+      const lat = st.geom?.lat;
+      const lon = st.geom?.lon;
+      const price = st[fuelCfg.price];
+      const maj = st[fuelCfg.maj];
+      const rupture = isFuelRupture(st, fuelCfg.ruptureKey);
+      const is24 = st.horaires_automate_24_24 === 'Oui';
+      const dist = (lat && lon) ? getDistanceKm(currentCoords.lat, currentCoords.lon, lat, lon) : 999;
+      return { ...st, lat, lon, price, maj, rupture, is24, dist };
+    });
+
+    list = list.filter(st => st.price != null || st.rupture);
+    if (only24) list = list.filter(st => st.is24);
+
+    list.sort((a, b) => {
+      if (a.rupture !== b.rupture) return a.rupture ? 1 : -1;
+      if (sortBy === 'price') {
+        const pa = a.price ?? 99;
+        const pb = b.price ?? 99;
+        return pa !== pb ? pa - pb : a.dist - b.dist;
+      }
+      return a.dist - b.dist;
+    });
+
+    const validPrices = list.filter(s => !s.rupture && s.price != null).map(s => s.price).sort((a, b) => a - b);
+    const lowThreshold = validPrices[Math.floor(validPrices.length * 0.3)] ?? 0;
+    const highThreshold = validPrices[Math.floor(validPrices.length * 0.7)] ?? 99;
+
+    return { list, lowThreshold, highThreshold };
+  }
+
+  // 请求法国官方油价 API
+  async function fetchStations(lat, lon, shouldFitMap = true) {
+    const dict = t();
+    const radius = radiusSelect.value;
+    lastErrorType = null;
+    btnSearchArea.classList.remove('visible');
+    statusText.textContent = dict.statusFetching;
+    listContainer.innerHTML = `<div class="empty-state">${dict.loadingStations}</div>`;
+
+    const where = encodeURIComponent(`within_distance(geom, geom'POINT(${lon} ${lat})', ${radius}km)`);
+    const url = `https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records?where=${where}&limit=100`;
+
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      rawStations = data.results || [];
+      needsFitBounds = shouldFitMap;
+      renderAll(shouldFitMap);
+    } catch (err) {
+      statusText.textContent = t().statusFailed;
+      listContainer.innerHTML = `<div class="empty-state">${t().fetchError(err.message)}</div>`;
+    }
+  }
+
+  // 同步刷新列表和地图
+  function renderAll(shouldFitMap = false) {
+    const processed = getProcessedStations();
+    renderList(processed);
+    if (currentView === 'map') {
+      renderMap(shouldFitMap, processed);
+      if (shouldFitMap) needsFitBounds = false;
+    }
+  }
+
+  // 渲染列表视图
+  function renderList(processed) {
+    if (!currentCoords) return;
+    const dict = t();
+    const { list, lowThreshold, highThreshold } = processed;
+    const locPrefix = currentLocationLabel ? `📍 ${currentLocationLabel} · ` : '';
+
+    if (list.length === 0) {
+      statusText.textContent = `${locPrefix}${dict.statusCount(0)}`;
+      listContainer.innerHTML = `<div class="empty-state">${dict.emptyList}</div>`;
+      return;
+    }
+
+    statusText.textContent = `${locPrefix}${dict.statusCount(list.length)}`;
+
+    listContainer.innerHTML = list.map(st => {
+      const timeInfo = formatTimeAgo(st.maj);
+      const isStale = timeInfo.days >= 4;
+
+      let priceClass = 'price-mid';
+      if (st.rupture || st.price == null) priceClass = 'price-none';
+      else if (st.price <= lowThreshold) priceClass = 'price-cheap';
+      else if (st.price >= highThreshold) priceClass = 'price-high';
+
+      const priceText = st.rupture
+        ? dict.ruptureShort
+        : (st.price != null ? `${st.price.toFixed(3)} €` : dict.noPrice);
+      const gmapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${st.lat},${st.lon}`;
+      const wazeUrl = `https://waze.com/ul?ll=${st.lat},${st.lon}&navigate=yes`;
+
+      return `
+        <div class="card ${isStale ? 'stale' : ''} ${st.rupture ? 'rupture' : ''}">
+          <div class="card-top">
+            <div class="station-info">
+              <div class="station-city">${st.ville || dict.unknownCity} ${st.cp ? `(${st.cp})` : ''}</div>
+              <div class="station-addr">${st.adresse || dict.noAddr}</div>
+            </div>
+            <div class="price-box">
+              <div class="price-tag ${priceClass}">${priceText}</div>
+              <div class="distance">${dict.distText(st.dist.toFixed(1))}</div>
+            </div>
+          </div>
+
+          <div class="badges">
+            ${st.is24 ? `<span class="badge badge-24">${dict.badge24}</span>` : ''}
+            ${st.rupture ? `<span class="badge badge-rupture">${dict.badgeRupture}</span>` : ''}
+            <span class="badge ${isStale ? 'badge-stale' : ''}">${isStale ? '⚠️ ' : ''}${timeInfo.text}</span>
+          </div>
+
+          <div class="actions">
+            <a class="nav-btn" href="${gmapsUrl}" target="_blank" rel="noopener">${dict.navGmaps}</a>
+            <a class="nav-btn" href="${wazeUrl}" target="_blank" rel="noopener">${dict.navWaze}</a>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // === v3：渲染地图视图 ===
+  function renderMap(shouldFit = false, processed = null) {
+    initMapIfNeeded();
+    if (!map || !markersLayer || !currentCoords) return;
+
+    const dict = t();
+    const { list, lowThreshold, highThreshold } = processed || getProcessedStations();
+    markersLayer.clearLayers();
+
+    // 1. 蓝色定位圆点（不拦截点击，避免挡住旁边油站）
+    if (userMarker) map.removeLayer(userMarker);
+    const userIcon = L.divIcon({
+      className: 'user-dot-wrap',
+      html: '<div class="user-dot"></div>',
+      iconSize: [16, 16],
+      iconAnchor: [8, 8]
+    });
+    userMarker = L.marker([currentCoords.lat, currentCoords.lon], {
+      icon: userIcon,
+      zIndexOffset: 3000,
+      interactive: false
+    }).addTo(map);
+
+    // 2. 按价格从低到高排一个层级映射（确保便宜油站永远置顶）
+    const priceRanked = [...list]
+      .filter(s => !s.rupture && s.price != null)
+      .sort((a, b) => a.price - b.price);
+    const rankMap = new Map();
+    priceRanked.forEach((st, idx) => rankMap.set(st.id, idx));
+
+    const boundsPoints = [[currentCoords.lat, currentCoords.lon]];
+
+    // 3. 渲染彩色油价气泡 + 点击弹窗导航
+    list.forEach(st => {
+      if (st.lat == null || st.lon == null) return;
+      boundsPoints.push([st.lat, st.lon]);
+
+      const timeInfo = formatTimeAgo(st.maj);
+      const isStale = timeInfo.days >= 4;
+
+      let pinClass = 'pin-mid';
+      let tagClass = 'price-mid';
+      if (st.rupture || st.price == null) {
+        pinClass = 'pin-none';
+        tagClass = 'price-none';
+      } else if (st.price <= lowThreshold) {
+        pinClass = 'pin-cheap';
+        tagClass = 'price-cheap';
+      } else if (st.price >= highThreshold) {
+        pinClass = 'pin-high';
+        tagClass = 'price-high';
+      }
+
+      const priceText = st.rupture
+        ? dict.ruptureShort
+        : (st.price != null ? `${st.price.toFixed(3)}€` : dict.noPrice);
+
+      // 便宜的 zIndexOffset 更高（最高 2000，缺油 -500）
+      const rank = rankMap.has(st.id) ? rankMap.get(st.id) : null;
+      const zOffset = rank !== null ? Math.max(100, 2000 - rank * 10) : -500;
+
+      const pinIcon = L.divIcon({
+        className: 'price-pin-wrap',
+        html: `<div class="price-pin ${pinClass} ${isStale ? 'pin-stale' : ''}">${priceText}</div>`,
+        iconSize: [0, 0]
+      });
+
+      const gmapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${st.lat},${st.lon}`;
+      const wazeUrl = `https://waze.com/ul?ll=${st.lat},${st.lon}&navigate=yes`;
+
+      const popupHtml = `
+        <div class="popup-city">${st.ville || dict.unknownCity} ${st.cp ? `(${st.cp})` : ''}</div>
+        <div class="popup-addr">${st.adresse || dict.noAddr}</div>
+        <div class="popup-price-row">
+          <span class="price-tag ${tagClass}" style="font-size:16px;padding:3px 8px;">${priceText}</span>
+          <span class="distance" style="margin:0;">${dict.distText(st.dist.toFixed(1))}</span>
+        </div>
+        <div class="badges" style="margin-top:6px;">
+          ${st.is24 ? `<span class="badge badge-24">${dict.badge24}</span>` : ''}
+          ${st.rupture ? `<span class="badge badge-rupture">${dict.badgeRupture}</span>` : ''}
+          <span class="badge ${isStale ? 'badge-stale' : ''}">${isStale ? '⚠️ ' : ''}${timeInfo.text}</span>
+        </div>
+        <div class="popup-actions">
+          <a class="nav-btn" href="${gmapsUrl}" target="_blank" rel="noopener">${dict.navGmaps}</a>
+          <a class="nav-btn" href="${wazeUrl}" target="_blank" rel="noopener">${dict.navWaze}</a>
+        </div>
+      `;
+
+      L.marker([st.lat, st.lon], {
+        icon: pinIcon,
+        zIndexOffset: zOffset
+      }).bindPopup(popupHtml).addTo(markersLayer);
+    });
+
+    // 4. 自动缩放视野
+    if (shouldFit) {
+      if (boundsPoints.length > 1) {
+        map.fitBounds(boundsPoints, { padding: [36, 36], maxZoom: 15 });
+      } else {
+        map.setView([currentCoords.lat, currentCoords.lon], 12);
+      }
+    }
+  }
+
+  // 获取手机 GPS 定位
+  function locateUser() {
+    const dict = t();
+    currentLocationLabel = '';
+    searchInput.value = '';
+    searchClear.classList.remove('visible');
+    closeSearchResults();
+
+    statusText.textContent = dict.statusLocating;
+    listContainer.innerHTML = `<div class="empty-state">${dict.loadingLoc}</div>`;
+
+    if (!navigator.geolocation) {
+      showLocationError('unsupported');
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        currentCoords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+        fetchStations(currentCoords.lat, currentCoords.lon, true);
+      },
+      () => {
+        showLocationError('denied');
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  }
+
+  function showLocationError(type) {
+    lastErrorType = type;
+    const dict = t();
+    const msg = type === 'unsupported' ? dict.geoUnsupported : dict.geoDenied;
+    statusText.textContent = dict.statusLocFailed;
+    listContainer.innerHTML = `
+      <div class="empty-state">
+        ${msg}<br>
+        <button class="btn-demo" onclick="useDemoLocation()">${dict.demoBtn}</button>
+      </div>
+    `;
+  }
+
+  window.useDemoLocation = function() {
+    currentCoords = { lat: 48.8566, lon: 2.3522 };
+    currentLocationLabel = 'Paris';
+    fetchStations(currentCoords.lat, currentCoords.lon, true);
+  };
+
+  // === 事件绑定 ===
+  btnViewList.addEventListener('click', () => setViewMode('list'));
+  btnViewMap.addEventListener('click', () => setViewMode('map'));
+
+  btnSearchArea.addEventListener('click', () => {
+    if (!map) return;
+    const center = map.getCenter();
+    currentCoords = { lat: center.lat, lon: center.lng };
+    currentLocationLabel = t().mapAreaLabel;
+    searchInput.value = '';
+    searchClear.classList.remove('visible');
+    // 拖动后搜索不强制重置视野，保留用户当前缩放位置
+    fetchStations(currentCoords.lat, currentCoords.lon, false);
+  });
+
+  searchInput.addEventListener('input', (e) => {
+    const val = e.target.value;
+    searchClear.classList.toggle('visible', val.length > 0);
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => searchAddress(val), 280);
+  });
+
+  searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && lastSearchFeatures.length > 0) {
+      e.preventDefault();
+      selectSearchFeature(lastSearchFeatures[0]);
+    }
+  });
+
+  searchClear.addEventListener('click', () => {
+    searchInput.value = '';
+    searchClear.classList.remove('visible');
+    lastSearchFeatures = [];
+    closeSearchResults();
+    searchInput.focus();
+  });
+
+  searchResults.addEventListener('click', (e) => {
+    const item = e.target.closest('.search-item');
+    if (!item) return;
+    const idx = Number(item.dataset.index);
+    selectSearchFeature(lastSearchFeatures[idx]);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!searchBox.contains(e.target)) closeSearchResults();
+  });
+
+  langSelect.addEventListener('change', () => {
+    currentLang = langSelect.value;
+    savePrefs();
+    applyLanguage();
+  });
+  btnLocate.addEventListener('click', locateUser);
+  fuelSelect.addEventListener('change', () => { savePrefs(); renderAll(false); });
+  sortSelect.addEventListener('change', () => { savePrefs(); renderAll(false); });
+  only24Checkbox.addEventListener('change', () => { savePrefs(); renderAll(false); });
+  radiusSelect.addEventListener('change', () => {
+    savePrefs();
+    if (currentCoords) fetchStations(currentCoords.lat, currentCoords.lon, true);
+  });
+
+  // 初始化
+  loadPrefs();
+  locateUser();
+</script>
+</body>
+</html>
