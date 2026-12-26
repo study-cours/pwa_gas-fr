@@ -42,10 +42,10 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
       background: #0f172a;
       color: #fff;
-      padding: 14px 16px 12px;
+      padding: 12px 16px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
     }
     .header-top {
@@ -53,7 +53,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .header-top h1 {
       margin: 0;
@@ -99,6 +99,84 @@
     }
     .btn-locate:active { background: rgba(255, 255, 255, 0.25); }
 
+    /* 地址搜索框 (v2 新增) */
+    .search-box {
+      position: relative;
+      margin-bottom: 10px;
+    }
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-input {
+      width: 100%;
+      padding: 9px 34px 9px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #1e293b;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input::placeholder { color: #94a3b8; }
+    .search-input:focus { border-color: #60a5fa; }
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #cbd5e1;
+      border: none;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-size: 13px;
+      line-height: 20px;
+      text-align: center;
+      cursor: pointer;
+      display: none;
+      padding: 0;
+    }
+    .search-clear.visible { display: block; }
+    .search-results {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      z-index: 30;
+      display: none;
+    }
+    .search-results.open { display: block; }
+    .search-item {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      cursor: pointer;
+    }
+    .search-item:last-child { border-bottom: none; }
+    .search-item:active, .search-item:hover { background: #f8fafc; }
+    .search-item-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .search-item-ctx {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .search-empty {
+      padding: 12px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+
     .controls {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
@@ -119,6 +197,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-top: 10px;
       font-size: 13px;
     }
@@ -129,9 +208,17 @@
       color: #cbd5e1;
       cursor: pointer;
       user-select: none;
+      flex-shrink: 0;
     }
     .checkbox-label input { width: 16px; height: 16px; accent-color: var(--primary); }
-    .status-text { font-size: 12px; color: #94a3b8; }
+    .status-text {
+      font-size: 12px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: right;
+    }
 
     /* 主列表区域 */
     main {
@@ -276,6 +363,21 @@
     </div>
   </div>
 
+  <!-- v2 新增：地址/城市/邮编搜索框 -->
+  <div class="search-box" id="searchBox">
+    <div class="search-input-wrap">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="🔍 输入城市、邮编或地址..."
+        autocomplete="off"
+      />
+      <button type="button" id="searchClear" class="search-clear" aria-label="Clear">×</button>
+    </div>
+    <div id="searchResults" class="search-results"></div>
+  </div>
+
   <div class="controls">
     <select id="fuelSelect" aria-label="Fuel">
       <option value="e10">SP95-E10</option>
@@ -319,6 +421,8 @@
       pageTitle: '法国实时油价',
       appTitle: '⛽ 法国实时油价',
       locateBtn: '📍 定位',
+      searchPlaceholder: '🔍 输入城市、邮编或地址（如 Lyon, 93220）',
+      searchNoResult: '未找到匹配的法国地址',
       fuels: {
         e10: 'SP95-E10',
         gazole: 'Gazole (柴油)',
@@ -341,8 +445,8 @@
       loadingStations: '正在查询附近加油站...',
       fetchError: (msg) => `获取油价失败：${msg}<br>请检查网络后重试。`,
       emptyList: '附近没有找到符合条件的加油站，试试扩大搜索半径或取消 24/24 限制。',
-      geoUnsupported: '您的浏览器不支持定位功能。',
-      geoDenied: '无法获取当前位置（请确保已开启定位权限，且使用 HTTPS 访问）。',
+      geoUnsupported: '您的浏览器不支持定位功能，可直接在上方搜索城市。',
+      geoDenied: '无法获取当前位置，请开启定位权限，或直接在上方输入城市/邮编查询。',
       demoBtn: '使用巴黎市中心坐标测试',
       unknownCity: '未知城市',
       noAddr: '无详细地址',
@@ -362,7 +466,9 @@
       htmlLang: 'fr',
       pageTitle: 'Prix Carburants FR',
       appTitle: '⛽ Carburants FR',
-      locateBtn: '📍 Localiser',
+      locateBtn: '📍 GPS',
+      searchPlaceholder: '🔍 Ville, code postal ou adresse (ex: Lyon, 93220)',
+      searchNoResult: 'Aucune adresse trouvée en France',
       fuels: {
         e10: 'SP95-E10',
         gazole: 'Gazole',
@@ -385,8 +491,8 @@
       loadingStations: 'Recherche des stations à proximité...',
       fetchError: (msg) => `Échec du chargement : ${msg}<br>Vérifiez votre connexion.`,
       emptyList: 'Aucune station trouvée. Essayez d’élargir le rayon ou de désactiver le filtre 24h/24.',
-      geoUnsupported: 'La géolocalisation n’est pas supportée par votre navigateur.',
-      geoDenied: 'Impossible d’obtenir votre position (vérifiez les permissions GPS et l’accès HTTPS).',
+      geoUnsupported: 'Géolocalisation non supportée. Utilisez la barre de recherche ci-dessus.',
+      geoDenied: 'Position indisponible. Autorisez le GPS ou saisissez une ville ci-dessus.',
       demoBtn: 'Tester avec Paris centre',
       unknownCity: 'Ville inconnue',
       noAddr: 'Adresse non renseignée',
@@ -406,7 +512,9 @@
       htmlLang: 'en',
       pageTitle: 'France Fuel Prices',
       appTitle: '⛽ France Fuel',
-      locateBtn: '📍 Locate',
+      locateBtn: '📍 GPS',
+      searchPlaceholder: '🔍 City, postcode or address (e.g. Lyon, 93220)',
+      searchNoResult: 'No matching address found in France',
       fuels: {
         e10: 'SP95-E10',
         gazole: 'Diesel (Gazole)',
@@ -429,8 +537,8 @@
       loadingStations: 'Searching nearby gas stations...',
       fetchError: (msg) => `Failed to load prices: ${msg}<br>Please check your connection.`,
       emptyList: 'No matching stations found. Try increasing the radius or turning off the 24/7 filter.',
-      geoUnsupported: 'Geolocation is not supported by your browser.',
-      geoDenied: 'Unable to get your location (ensure GPS permission is enabled and using HTTPS).',
+      geoUnsupported: 'Geolocation not supported. Use the search bar above.',
+      geoDenied: 'Unable to get location. Enable GPS or search for a city/postcode above.',
       demoBtn: 'Test with Central Paris',
       unknownCity: 'Unknown City',
       noAddr: 'No address provided',
@@ -459,13 +567,20 @@
 
   let currentLang = 'zh';
   let currentCoords = null;
+  let currentLocationLabel = ''; // 手动搜索时记录地点名称
   let rawStations = [];
-  let lastErrorType = null; // 用于切换语言时同步更新错误提示
+  let lastErrorType = null;
+  let searchTimer = null;
+  let lastSearchFeatures = [];
 
   // DOM 元素
   const langSelect = document.getElementById('langSelect');
   const appTitle = document.getElementById('appTitle');
   const btnLocate = document.getElementById('btnLocate');
+  const searchBox = document.getElementById('searchBox');
+  const searchInput = document.getElementById('searchInput');
+  const searchClear = document.getElementById('searchClear');
+  const searchResults = document.getElementById('searchResults');
   const fuelSelect = document.getElementById('fuelSelect');
   const radiusSelect = document.getElementById('radiusSelect');
   const sortSelect = document.getElementById('sortSelect');
@@ -493,9 +608,9 @@
     document.title = dict.pageTitle;
     appTitle.textContent = dict.appTitle;
     btnLocate.textContent = dict.locateBtn;
+    searchInput.placeholder = dict.searchPlaceholder;
     only24Text.textContent = dict.only24;
 
-    // 更新下拉框文案（保留当前选中值）
     Array.from(fuelSelect.options).forEach(opt => {
       opt.textContent = dict.fuels[opt.value];
     });
@@ -505,7 +620,6 @@
     sortSelect.options[0].textContent = dict.sortPrice;
     sortSelect.options[1].textContent = dict.sortDist;
 
-    // 同步刷新当前列表或错误提示
     if (currentCoords && rawStations.length > 0) {
       renderList();
     } else if (lastErrorType) {
@@ -534,6 +648,54 @@
     localStorage.setItem('radius', radiusSelect.value);
     localStorage.setItem('sort', sortSelect.value);
     localStorage.setItem('only24', only24Checkbox.checked);
+  }
+
+  // === v2 新增：法国官方地址搜索 (API Adresse) ===
+  async function searchAddress(query) {
+    const trimmed = query.trim();
+    if (trimmed.length < 2) {
+      closeSearchResults();
+      return;
+    }
+
+    try {
+      const url = `https://api-adresse.data.gouv.fr/search/?q=${encodeURIComponent(trimmed)}&limit=5`;
+      const res = await fetch(url);
+      if (!res.ok) return;
+      const data = await res.json();
+      lastSearchFeatures = data.features || [];
+
+      if (lastSearchFeatures.length === 0) {
+        searchResults.innerHTML = `<div class="search-empty">${t().searchNoResult}</div>`;
+      } else {
+        searchResults.innerHTML = lastSearchFeatures.map((f, idx) => `
+          <div class="search-item" data-index="${idx}">
+            <div class="search-item-label">${f.properties.label}</div>
+            <div class="search-item-ctx">${f.properties.context || ''}</div>
+          </div>
+        `).join('');
+      }
+      searchResults.classList.add('open');
+    } catch (_) {
+      // 网络波动时静默忽略联想错误
+    }
+  }
+
+  function selectSearchFeature(feature) {
+    if (!feature) return;
+    const [lon, lat] = feature.geometry.coordinates;
+    const label = feature.properties.city || feature.properties.label;
+    currentCoords = { lat, lon };
+    currentLocationLabel = label;
+    searchInput.value = feature.properties.label;
+    searchClear.classList.add('visible');
+    closeSearchResults();
+    searchInput.blur();
+    fetchStations(lat, lon);
+  }
+
+  function closeSearchResults() {
+    searchResults.classList.remove('open');
   }
 
   // 计算两点直线距离 (km)
@@ -571,7 +733,7 @@
     return check(temp) || check(def);
   }
 
-  // 请求法国官方 API
+  // 请求法国官方油价 API
   async function fetchStations(lat, lon) {
     const dict = t();
     const radius = radiusSelect.value;
@@ -601,6 +763,7 @@
     const fuelCfg = FUEL_MAP[fuelSelect.value];
     const sortBy = sortSelect.value;
     const only24 = only24Checkbox.checked;
+    const locPrefix = currentLocationLabel ? `📍 ${currentLocationLabel} · ` : '';
 
     let list = rawStations.map(st => {
       const lat = st.geom?.lat;
@@ -617,7 +780,7 @@
     if (only24) list = list.filter(st => st.is24);
 
     if (list.length === 0) {
-      statusText.textContent = dict.statusCount(0);
+      statusText.textContent = `${locPrefix}${dict.statusCount(0)}`;
       listContainer.innerHTML = `<div class="empty-state">${dict.emptyList}</div>`;
       return;
     }
@@ -636,7 +799,7 @@
     const lowThreshold = validPrices[Math.floor(validPrices.length * 0.3)] ?? 0;
     const highThreshold = validPrices[Math.floor(validPrices.length * 0.7)] ?? 99;
 
-    statusText.textContent = dict.statusCount(list.length);
+    statusText.textContent = `${locPrefix}${dict.statusCount(list.length)}`;
 
     listContainer.innerHTML = list.map(st => {
       const timeInfo = formatTimeAgo(st.maj);
@@ -684,6 +847,11 @@
   // 获取手机 GPS 定位
   function locateUser() {
     const dict = t();
+    currentLocationLabel = '';
+    searchInput.value = '';
+    searchClear.classList.remove('visible');
+    closeSearchResults();
+
     statusText.textContent = dict.statusLocating;
     listContainer.innerHTML = `<div class="empty-state">${dict.loadingLoc}</div>`;
 
@@ -719,10 +887,45 @@
 
   window.useDemoLocation = function() {
     currentCoords = { lat: 48.8566, lon: 2.3522 };
+    currentLocationLabel = 'Paris';
     fetchStations(currentCoords.lat, currentCoords.lon);
   };
 
-  // 事件绑定
+  // 搜索框事件绑定
+  searchInput.addEventListener('input', (e) => {
+    const val = e.target.value;
+    searchClear.classList.toggle('visible', val.length > 0);
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => searchAddress(val), 280);
+  });
+
+  searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && lastSearchFeatures.length > 0) {
+      e.preventDefault();
+      selectSearchFeature(lastSearchFeatures[0]);
+    }
+  });
+
+  searchClear.addEventListener('click', () => {
+    searchInput.value = '';
+    searchClear.classList.remove('visible');
+    lastSearchFeatures = [];
+    closeSearchResults();
+    searchInput.focus();
+  });
+
+  searchResults.addEventListener('click', (e) => {
+    const item = e.target.closest('.search-item');
+    if (!item) return;
+    const idx = Number(item.dataset.index);
+    selectSearchFeature(lastSearchFeatures[idx]);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!searchBox.contains(e.target)) closeSearchResults();
+  });
+
+  // 其他控件事件绑定
   langSelect.addEventListener('change', () => {
     currentLang = langSelect.value;
     savePrefs();
