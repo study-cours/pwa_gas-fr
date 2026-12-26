@@ -877,11 +877,10 @@
 
     map = L.map('map', { zoomControl: true }).setView([initLat, initLon], 12);
 
-    // Carto Voyager 开源底图（清爽风格，免费免 Key）
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    // OpenStreetMap 官方免费底图（完全免 API Key）
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
-      subdomains: 'abcd',
-      attribution: '&copy; OpenStreetMap &copy; CARTO'
+      attribution: '&copy; OpenStreetMap contributors'
     }).addTo(map);
 
     markersLayer = L.layerGroup().addTo(map);
